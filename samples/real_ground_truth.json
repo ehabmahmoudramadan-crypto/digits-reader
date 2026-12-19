@@ -1,0 +1,30 @@
+{
+  "photos": [
+    {
+      "file": "photo_01_notebook_rox.jpg",
+      "numbers": [
+        "0123456789",
+        "0123456789",
+        "0123456789",
+        "8652409317",
+        "6035427918"
+      ],
+      "source": "the writer, via the user, 18 Dec 2026",
+      "rotation": "90_ccw"
+    },
+    {
+      "file": "photo_02_notebook_dim.jpg",
+      "numbers": [
+        "0123456789",
+        "0123456789",
+        "0123456789",
+        "0123456789",
+        "0123456789",
+        "0123456789",
+        "0123456789"
+      ],
+      "rotation": "auto",
+      "source": "the writer, via the user, 18 Dec 2026: every line is 0123456789"
+    }
+  ]
+}

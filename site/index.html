@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قارئ الأرقام العربية الهندية — من صورة لسطر أرقام</title>
+<meta name="description" content="ارفع صورة أو صوّر سطر أرقام مكتوب بإيدك، والقارئ يقراه في المتصفح: الموديل شغال على جهازك من غير سيرفر.">
+<meta name="theme-color" content="#F7F3EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=18">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2312100E'/><text y='72' x='50' text-anchor='middle' font-size='64' fill='%23F7F3EC' font-family='sans-serif'>٧</text></svg>">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="brand-mark">٧</span>
+    <span class="brand-name">قارئ الأرقام</span>
+    <span class="brand-en">Arabic-Indic Digit Reader</span>
+  </div>
+  <div class="status" id="status" data-state="loading">
+    <span class="dot"></span><span id="statusText">جاهز لما ترفع صورة</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>صوّر سطر أرقام.<br><em>واقراه في ثانية.</em></h1>
+    <p class="lede">ارفع صورة من جهازك أو افتح الكاميرا وصوّر سطر واحد من الأرقام العربية الهندية (٠١٢٣٤٥٦٧٨٩). القراءة بتحصل جوه المتصفح على جهازك — مفيش صورة بتترفع لسيرفر.</p>
+    <div class="hero-meta">
+      <span>٩٩.٣٠٪ دقة على ١٠٠٠٠ صورة اختبار</span>
+      <span class="sep">·</span>
+      <span>موديل مدرَّب على خط اليد</span>
+      <span class="sep">·</span>
+      <span>الموديل شغال في المتصفح</span>
+    </div>
+  </section>
+
+  <section class="intake">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="ارفع صورة أو اسحبها هنا">
+      <div class="drop-art" aria-hidden="true">
+        <svg viewBox="0 0 120 90" width="120" height="90"><rect x="1" y="1" width="118" height="88" rx="10" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="7 7"/><path d="M30 58c6-14 10-14 13 0s7 14 11-2 8-16 11 2 7 16 11-4 8-14 11 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+      <p class="drop-title">اسحب الصورة هنا، أو اختارها من جهازك</p>
+      <p class="drop-sub">JPG أو PNG — سطر واحد، إضاءة متساوية، والحبر غامق أو خفيف — الورق المسطّر ماشي<br><span class="drop-note">القارئ بيحمّل الموديل (~٦٠٠ كيلو) أول مرة، وبعدها بيشتغل من الكاش.</span></p>
+      <div class="drop-actions">
+        <button class="btn btn-primary" id="pick" type="button">ارفع صورة</button>
+        <button class="btn btn-ghost" id="cam" type="button">صوّر بالكاميرا</button>
+      </div>
+      <input id="file" type="file" accept="image/*" hidden>
+    </div>
+
+    <div class="cam-panel" id="camPanel" hidden>
+      <video id="video" playsinline muted></video>
+      <div class="cam-actions">
+        <button class="btn btn-primary" id="shoot" type="button">صوّر</button>
+        <button class="btn btn-ghost" id="camCancel" type="button">إلغاء</button>
+      </div>
+    </div>
+
+    <div class="samples">
+      <span class="samples-label">أو جرّب على صورة جاهزة:</span>
+      <button class="sample" data-sample="samples/test_page_1_bright.jpg" type="button"><img src="samples/test_page_1_bright.jpg" alt="صورة تجربة واضحة"><span>واضحة</span></button>
+      <button class="sample" data-sample="samples/test_page_2_dim.jpg" type="button"><img src="samples/test_page_2_dim.jpg" alt="صورة تجربة إضاءتها ضعيفة"><span>إضاءة ضعيفة</span></button>
+      <button class="sample" data-sample="samples/photo_01_notebook_rox.jpg" type="button"><img src="samples/photo_01_notebook_rox.jpg" alt="صورة صفحة فيها أكتر من سطر"><span>صفحة كاملة</span></button>
+    </div>
+  </section>
+
+  <section class="stage" id="stage" hidden>
+    <div class="stage-head">
+      <h2>الصورة والقراءة</h2>
+      <span class="stage-hint">كل رقم متعلّم على الصورة بلونه</span>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="preview"></canvas>
+      <div class="busy" id="busy" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="busyText">بنقرا الصورة…</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="result" id="result" hidden aria-live="polite">
+    <div class="readout">
+      <div class="readout-label">القراءة من الشمال لليمين</div>
+      <div class="readout-value" id="readAr">—</div>
+      <div class="readout-latin" id="readEn"></div>
+    </div>
+
+    <div class="second" id="orient" hidden></div>
+
+    <div class="warn" id="warn" hidden></div>
+
+    <div class="chips" id="chips"></div>
+    <div class="second" id="second"></div>
+
+    <details class="cands">
+      <summary>تفاصيل التقطيع — ink modes</summary>
+      <div id="cands"></div>
+    </details>
+  </section>
+
+  <section class="how">
+    <h2>إزاي بيقرا؟</h2>
+    <ol>
+      <li><b>فصل الحبر.</b> الصورة بتتعدّي على أربع طرق مختلفة لفصل الحبر عن الورق، وبنختار أنضف واحدة.</li>
+      <li><b>تقطيع.</b> كل جزء متصل من الحبر بيتحسب رقم، وبيترتب من الشمال لليمين، وبيتحجّم على متوسط ارتفاع السطر عشان النقطة الصغيرة (٠) تفضل نقطة.</li>
+      <li><b>قراءة.</b> كل رقم بيتحوّل لـ ٢٨×٢٨ وبيتدّي للموديل ٩ مرات بزوايا ومقاسات مختلفة، والنتيجة متوسطهم مع نسبة الثقة.</li>
+    </ol>
+    <p class="how-note">الموديل الأساسي مدرَّب على خط اليد العربي الهندي (AHDD) ثم اتعمل له fine-tune على ١٥٠ رقم من خط صاحب المشروع. الأرقام المطبوعة من الكيبورد مش من شغله — القارئ ده لخط اليد.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div><span class="k">Model</span><span class="v">Custom CNN · 99.30% test</span></div>
+    <div><span class="k">Runtime</span><span class="v">CNN في JavaScript — من غير WASM</span></div>
+    <div><span class="k">Preprocessing</span><span class="v">نفس خطوات النسخة Python — مكتوبة JS</span></div>
+    <div><span class="k">Privacy</span><span class="v">الصورة بتتعالج على جهازك، مش بتترفع</span></div>
+  </div>
+  <p class="foot-note">نسخة الويب دي بتشتغل على نفس الموديل ونفس خطوات المعالجة اللي في حزمة المشروع.</p>
+</footer>
+
+<div id="errlog" hidden></div>
+<script type="module" src="js/app.js?v=18"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+ "image": "demo/images/demo_29_clean.jpg",
+ "mode": "sat",
+ "n_glyphs": 2,
+ "string": "10",
+ "digits": [
+  {
+   "pos": 1,
+   "digit": 1,
+   "p": 0.841,
+   "runner": 7,
+   "p_runner": 0.152,
+   "margin": 0.689,
+   "h_frac": 1.29
+  },
+  {
+   "pos": 2,
+   "digit": 0,
+   "p": 0.992,
+   "runner": 5,
+   "p_runner": 0.006,
+   "margin": 0.985,
+   "h_frac": 0.71
+  }
+ ],
+ "second_model": "10",
+ "second_digits": [
+  {
+   "pos": 1,
+   "digit": 1,
+   "p": 0.869,
+   "runner": 7,
+   "p_runner": 0.118,
+   "margin": 0.751,
+   "h_frac": 1.29
+  },
+  {
+   "pos": 2,
+   "digit": 0,
+   "p": 0.981,
+   "runner": 1,
+   "p_runner": 0.018,
+   "margin": 0.963,
+   "h_frac": 0.71
+  }
+ ]
+}

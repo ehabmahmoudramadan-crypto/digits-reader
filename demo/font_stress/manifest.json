@@ -1,0 +1,98 @@
+[
+  {
+    "number": "01012345678",
+    "arabic": "٠١٠١٢٣٤٥٦٧٨",
+    "style": "clean",
+    "source": "font NotoSansArabic-Regular",
+    "seed": 5000,
+    "file": "font_01.jpg"
+  },
+  {
+    "number": "20251234",
+    "arabic": "٢٠٢٥١٢٣٤",
+    "style": "clean",
+    "source": "font NotoNaskhArabic-Regular",
+    "seed": 5001,
+    "file": "font_02.jpg"
+  },
+  {
+    "number": "01098765432",
+    "arabic": "٠١٠٩٨٧٦٥٤٣٢",
+    "style": "clean",
+    "source": "font NotoSansArabic-SemiBold",
+    "seed": 5002,
+    "file": "font_03.jpg"
+  },
+  {
+    "number": "55512",
+    "arabic": "٥٥٥١٢",
+    "style": "clean",
+    "source": "font NotoNaskhArabic-Bold",
+    "seed": 5003,
+    "file": "font_04.jpg"
+  },
+  {
+    "number": "2026",
+    "arabic": "٢٠٢٦",
+    "style": "clean",
+    "source": "font NotoNaskhArabic-Regular",
+    "seed": 5004,
+    "file": "font_05.jpg"
+  },
+  {
+    "number": "01234567",
+    "arabic": "٠١٢٣٤٥٦٧",
+    "style": "clean",
+    "source": "font DejaVuSans",
+    "seed": 5005,
+    "file": "font_06.jpg"
+  },
+  {
+    "number": "01928374655",
+    "arabic": "٠١٩٢٨٣٧٤٦٥٥",
+    "style": "clean",
+    "source": "font NotoNaskhArabic-Bold",
+    "seed": 5006,
+    "file": "font_07.jpg"
+  },
+  {
+    "number": "7774441",
+    "arabic": "٧٧٧٤٤٤١",
+    "style": "clean",
+    "source": "font NotoSansArabic-Regular",
+    "seed": 5007,
+    "file": "font_08.jpg"
+  },
+  {
+    "number": "20250119",
+    "arabic": "٢٠٢٥٠١١٩",
+    "style": "clean",
+    "source": "font NotoSansArabic-SemiBold",
+    "seed": 5008,
+    "file": "font_09.jpg"
+  },
+  {
+    "number": "01011112222",
+    "arabic": "٠١٠١١١١٢٢٢٢",
+    "style": "clean",
+    "source": "font NotoNaskhArabic-Bold",
+    "seed": 5009,
+    "file": "font_10.jpg"
+  },
+  {
+    "number": "9081726",
+    "arabic": "٩٠٨١٧٢٦",
+    "style": "clean",
+    "source": "font NotoNaskhArabic-Bold",
+    "seed": 5010,
+    "file": "font_11.jpg"
+  },
+  {
+    "number": "3040",
+    "arabic": "٣٠٤٠",
+    "style": "clean",
+    "source": "font NotoNaskhArabic-Regular",
+    "seed": 5011,
+    "file": "font_12.jpg"
+  }
+]
